@@ -1,4 +1,4 @@
--- Stacy Phase 6: search memories by meaning (pgvector + Gemini embeddings).
+-- Search memories by meaning (pgvector + Gemini embeddings).
 create extension if not exists vector with schema extensions;
 alter table public.memories add column if not exists embedding extensions.vector(768);
 

@@ -1,0 +1,10 @@
+name: Feature or tool idea
+description: Something you'd like Stacy to do
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should she be able to do?
+      description: An example of what you'd say to her, and what she'd do.
+    validations: { required: true }

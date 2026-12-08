@@ -1,4 +1,4 @@
--- Stacy database. Paste this whole file into Supabase -> SQL Editor -> Run.
+-- Core tables: notes, tasks, reminders, conversation log.
 
 create table if not exists notes (
   id uuid primary key default gen_random_uuid(),

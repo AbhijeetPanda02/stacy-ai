@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
+import { ASSISTANT_NAME } from "@/lib/persona";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Stacy — Personal Intelligence",
-    short_name: "Stacy",
+    name: `${ASSISTANT_NAME} — Personal Intelligence`,
+    short_name: ASSISTANT_NAME,
     description: "Your personal voice assistant: notes, tasks, reminders, mail and calendar.",
     start_url: "/",
     scope: "/",

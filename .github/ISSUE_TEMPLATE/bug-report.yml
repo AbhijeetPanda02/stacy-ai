@@ -1,0 +1,21 @@
+name: Bug report
+description: Something works differently than it should
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you said or did, what Stacy did, and what you expected.
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errors
+      description: Browser console or terminal output. Remove any keys first.
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Where
+      placeholder: "Vercel / localhost, Chrome on Android, ..."

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Troubleshooting guide
+    url: https://github.com/AbhijeetPanda02/stacy-ai/blob/main/docs/troubleshooting.md
+    about: Most setup problems are answered here.
