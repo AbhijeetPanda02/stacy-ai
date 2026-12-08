@@ -71,13 +71,13 @@ That's the core. **The [setup guide](docs/setup/README.md) covers each step in d
 
 ```mermaid
 flowchart LR
-    You((You)) -- voice --> App["Web app / PWA<br/>Next.js · Three.js"]
-    App <-- "live audio" --> Gemini["Gemini Live"]
-    Gemini -- "tool calls" --> API["API routes<br/>(Vercel)"]
-    API --> DB[("Supabase<br/>Postgres · pgvector")]
-    API --> Google["Gmail · Calendar"]
+    You((You)) -->|voice| App["Web app / PWA<br/>Next.js + Three.js"]
+    App <-->|live audio| Gemini["Gemini Live"]
+    Gemini -->|tool calls| API["API routes<br/>on Vercel"]
+    API --> DB[("Supabase<br/>Postgres + pgvector")]
+    API --> Google["Gmail + Calendar"]
     API --> Web["Web search"]
-    TG((Telegram)) --> Fn["Edge Functions<br/>(Supabase)"]
+    TG((Telegram)) --> Fn["Edge Functions<br/>on Supabase"]
     Cron["pg_cron<br/>every minute"] --> Fn
     Fn --> DB
 ```
