@@ -8,18 +8,18 @@ Stacy has two halves that share one database:
 ```mermaid
 flowchart TB
     subgraph Browser
-      Mic[Microphone] --> Gate{"Is Stacy<br/>speaking?"}
-      Gate -- no --> WS[Gemini Live websocket]
-      Gate -- yes --> Ears["Offline stop-word listener<br/>(Vosk, in-browser)"]
-      Ears -- "'wait' / 'stop' / name" --> Hush[Stop playback]
+      Mic[Microphone] --> Gate{"Is she<br/>speaking?"}
+      Gate -->|no| WS[Gemini Live websocket]
+      Gate -->|yes| Ears["Offline stop-word listener<br/>Vosk, in the browser"]
+      Ears -->|wait / stop / her name| Hush[Stop playback]
       WS --> Speaker[Speaker + 3D character]
     end
-    WS -- "tool call" --> Tools["/api/tools"]
+    WS -->|tool call| Tools["/api/tools"]
     Tools --> DB[(Supabase Postgres)]
     Tools --> G[Gmail / Calendar]
     Tools --> T[Tavily search]
-    Token["/api/token"] -. "single-use token" .-> WS
-    Context["/api/context"] -. "today's pad + memories" .-> WS
+    Token["/api/token"] -.->|single-use token| WS
+    Context["/api/context"] -.->|today's pad + memories| WS
 ```
 
 ## The voice loop
