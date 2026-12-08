@@ -1,0 +1,32 @@
+name: Setup help
+description: Stuck on a step of the setup guide
+labels: ["setup"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for trying Stacy! **Never paste API keys, tokens or passwords here.**"
+  - type: dropdown
+    id: step
+    attributes:
+      label: Which step?
+      options:
+        - 1. Get the code
+        - 2. Gemini API key
+        - 3. Supabase
+        - 4. Run it locally
+        - 5. Deploy to Vercel
+        - 6. Telegram bot
+        - 7. Gmail & Calendar
+        - 8. Web search
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: The exact error message, and what you expected instead.
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes:
+      label: OS, Node version and browser
+      placeholder: "Windows 11, Node 22.11, Chrome 131"

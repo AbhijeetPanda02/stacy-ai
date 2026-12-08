@@ -1,4 +1,4 @@
--- Stacy Phase 3: connected Google accounts (Gmail + Calendar).
+-- Connected Google accounts (Gmail + Calendar).
 create table if not exists google_accounts (
   email text primary key,
   nickname text,

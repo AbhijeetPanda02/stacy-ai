@@ -1,4 +1,4 @@
--- Stacy Phase 5: long-term memory about the owner + family members.
+-- Long-term memory about the owner, family and friends.
 create table if not exists people (
   id uuid primary key default gen_random_uuid(),
   name text not null,

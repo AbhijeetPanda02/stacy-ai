@@ -1,4 +1,4 @@
-// Health check for Phase 2. Run: node --env-file=.env.local scripts/check-phase2.mjs [morning|night]
+// Health check for the cloud part (scheduler, Telegram, functions). Run: node --env-file=.env.local scripts/check-cloud.mjs [morning|night]
 const E = process.env;
 const ref = new URL(E.NEXT_PUBLIC_SUPABASE_URL).hostname.split(".")[0];
 const force = process.argv[2];

@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useStacy, type Line } from "@/lib/useStacy";
+import { ASSISTANT_NAME } from "@/lib/persona";
 import CityBackdrop from "@/components/CityBackdrop";
 
 const StacyStage = dynamic(() => import("@/components/StacyStage"), { ssr: false });
@@ -21,7 +22,7 @@ type GoogleData = {
 };
 
 const LINK_TEXT: Record<string, string> = {
-  idle: "Standing by…", connecting: "Swinging in…", listening: "I'm all ears!", speaking: "Stacy says…", working: "On it!", error: "Uh-oh!",
+  idle: "Standing by…", connecting: "Swinging in…", listening: "I'm all ears!", speaking: `${ASSISTANT_NAME} says…`, working: "On it!", error: "Uh-oh!",
 };
 
 function ago(iso: string) {
@@ -158,8 +159,8 @@ export default function Home() {
       <div className="boot" aria-hidden>
         <div>
           <div className="boot-inner">
-            <div>Meanwhile, in Stacy&apos;s dimension…</div>
-            <div className="boot-title">STACY</div>
+            <div>Meanwhile, in {ASSISTANT_NAME}&apos;s dimension…</div>
+            <div className="boot-title">{ASSISTANT_NAME.toUpperCase()}</div>
             <div>Issue #1 · Personal Intelligence</div>
             <div>THWIP!</div>
           </div>
@@ -184,7 +185,7 @@ export default function Home() {
           <div className="brand">
             <div className="brand-mark" />
             <div>
-              <h1>STACY</h1>
+              <h1>{ASSISTANT_NAME.toUpperCase()}</h1>
               <small>PERSONAL INTELLIGENCE · <b>v3.0</b></small>
             </div>
           </div>
@@ -212,7 +213,7 @@ export default function Home() {
                     ? <button className="add" onClick={addAccount}>+ Connect a Google account</button>
                     : <div className="hint-sm">Gmail &amp; Calendar need the Google key in .env.local.</div>}
                   <button className="add" onClick={() => { location.href = "/memory"; }}>🧠 About me &amp; My people</button>
-                  <button className="add logout" onClick={async () => { await fetch("/api/login", { method: "DELETE" }); location.href = "/login"; }}>⏻ Lock Stacy (log out)</button>
+                  <button className="add logout" onClick={async () => { await fetch("/api/login", { method: "DELETE" }); location.href = "/login"; }}>⏻ Lock {ASSISTANT_NAME} (log out)</button>
                 </div>
               )}
             </div>
@@ -238,14 +239,14 @@ export default function Home() {
                   ? <div key={l.id} className="msg action">✓ {l.text}</div>
                   : (
                     <div key={l.id} className={`msg ${l.role} ${l.final ? "" : "live"}`}>
-                      <div className="who">{l.role === "user" ? "You" : "Stacy"}</div>
+                      <div className="who">{l.role === "user" ? "You" : ASSISTANT_NAME}</div>
                       <div className="txt">{l.text}</div>
                     </div>
                   ))}
               </div>
               <form className="composer" onSubmit={submit}>
                 <b>&gt;</b>
-                <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Type a command…" aria-label="Message Stacy" />
+                <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Type a command…" aria-label={`Message ${ASSISTANT_NAME}`} />
                 <button>SEND</button>
               </form>
             </Panel>
@@ -281,7 +282,7 @@ export default function Home() {
 
           <div className="center">
             <div className={`caption ${caption ? "" : "dim"}`}>
-              {caption && <span className="lbl">{live ? "Stacy" : "System"}</span>}
+              {caption && <span className="lbl">{live ? ASSISTANT_NAME : "System"}</span>}
               {caption}
             </div>
             {s.error && <div className="err">⚠ {s.error}</div>}
@@ -296,10 +297,10 @@ export default function Home() {
               )}
               <button className={`talk ${on ? "on" : ""}`} onClick={on ? s.stop : s.start}>
                 {on ? <><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2" /></svg><span>End link</span></>
-                    : <><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg><span>Talk to Stacy</span></>}
+                    : <><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg><span>Talk to {ASSISTANT_NAME}</span></>}
               </button>
               {s.status === "speaking" && (
-                <button className="icon-btn" onClick={s.interrupt} aria-label="Stop Stacy talking" title="Stop talking (or say: wait / but / stop)">
+                <button className="icon-btn" onClick={s.interrupt} aria-label={`Stop ${ASSISTANT_NAME} talking`} title="Stop talking (or say: wait / but / stop)">
                   <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
                 </button>
               )}

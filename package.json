@@ -1,12 +1,24 @@
 {
-  "name": "stacy",
-  "version": "0.1.0",
+  "name": "stacy-ai",
+  "version": "1.0.0",
   "private": true,
+  "description": "A personal real-time voice assistant: Gemini Live voice, long-term memory, task pads, reminders, Gmail, Calendar and a Telegram companion.",
+  "license": "MIT",
+  "author": "Abhijeet Panda (https://github.com/AbhijeetPanda02)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AbhijeetPanda02/stacy-ai.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "setup:sql": "node scripts/make-setup-sql.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bangers, Comic_Neue, Space_Mono } from "next/font/google";
 import "./globals.css";
+import { ASSISTANT_NAME } from "@/lib/persona";
 
 // Spider-Verse comic look: Bangers for headlines, Comic Neue for reading, Space Mono for little labels
 const display = Bangers({ variable: "--font-display", subsets: ["latin"], weight: ["400"] });
@@ -8,11 +9,11 @@ const sans = Comic_Neue({ variable: "--font-sans", subsets: ["latin"], weight: [
 const mono = Space_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "700"] });
 
 export const metadata: Metadata = {
-  title: "Stacy",
+  title: ASSISTANT_NAME,
   description: "Your personal intelligence — talk, note, remember.",
-  applicationName: "Stacy",
+  applicationName: ASSISTANT_NAME,
   robots: { index: false, follow: false },
-  appleWebApp: { capable: true, title: "Stacy", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: ASSISTANT_NAME, statusBarStyle: "default" },
   icons: { apple: "/icons/apple-touch-icon.png" },
 };
 

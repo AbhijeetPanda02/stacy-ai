@@ -1,5 +1,5 @@
-// One-shot Phase 2 cloud setup: database changes + scheduler, secrets, edge functions, Telegram webhook.
-// Run: node --env-file=.env.local scripts/deploy-phase2.mjs
+// One-shot cloud setup: scheduler SQL, secrets, Supabase Edge Functions and the Telegram webhook.
+// Run: node --env-file=.env.local scripts/deploy-supabase.mjs   (add --functions-only to redeploy just the functions)
 import { readFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 
@@ -15,11 +15,11 @@ for (const k of need) if (!E[k]) { console.error(`Missing ${k} in .env.local`); 
 const SKIP_DB = process.argv.includes("--functions-only");
 // 1) database
 step("Database: task pads, settings, telegram log, scheduler");
-const sql = readFileSync(new URL("../supabase/phase2.template.sql", import.meta.url), "utf8")
+const sql = readFileSync(new URL("../supabase/migrations/02_task_pads_and_scheduler.template.sql", import.meta.url), "utf8")
   .replaceAll("__PROJECT_URL__", E.NEXT_PUBLIC_SUPABASE_URL).replaceAll("__CRON_SECRET__", E.CRON_SECRET)
-  + "\n" + readFileSync(new URL("../supabase/phase3.sql", import.meta.url), "utf8")
-  + "\n" + readFileSync(new URL("../supabase/phase5.sql", import.meta.url), "utf8")
-  + "\n" + readFileSync(new URL("../supabase/phase6.sql", import.meta.url), "utf8");
+  + "\n" + readFileSync(new URL("../supabase/migrations/03_google_accounts.sql", import.meta.url), "utf8")
+  + "\n" + readFileSync(new URL("../supabase/migrations/04_people_and_memories.sql", import.meta.url), "utf8")
+  + "\n" + readFileSync(new URL("../supabase/migrations/05_memory_search.sql", import.meta.url), "utf8");
 let r = await api("/database/query", { method: "POST", body: JSON.stringify({ query: sql }) });
 console.log(r.ok ? "  ok" : `  FAILED ${r.status}: ${(await r.text()).slice(0, 300)}`);
 if (!r.ok) process.exit(1);

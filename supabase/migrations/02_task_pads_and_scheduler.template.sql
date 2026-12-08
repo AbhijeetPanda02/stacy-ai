@@ -1,5 +1,5 @@
--- Stacy Phase 2: daily task pads, settings, Telegram chat log, and the every-minute scheduler.
--- (scripts/make-phase2-sql.mjs fills in __PROJECT_URL__ and __CRON_SECRET__ and copies it to the clipboard)
+-- Task pads, settings, Telegram chat log, and the every-minute scheduler.
+-- (scripts/deploy-supabase.mjs fills in __PROJECT_URL__ and __CRON_SECRET__ before running it)
 
 -- 1) task pads: every task belongs to a day (India time). Unfinished tasks roll forward.
 alter table tasks add column if not exists pad_date date;
