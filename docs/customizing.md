@@ -1,6 +1,6 @@
 # Customizing
 
-Stacy is meant to be changed. The fastest way is to open the folder in [Claude Code](https://claude.com/claude-code) and describe what you want. [`CLAUDE.md`](../CLAUDE.md) gives it a map of the project. This page covers the same ground for doing it by hand.
+Stacy is meant to be changed. The fastest way is to open the folder in your AI coding tool (Claude Code, Codex, Cursor…) and describe what you want. [`AGENTS.md`](../AGENTS.md) gives it a map of the project. This page covers the same ground for doing it by hand.
 
 ## Name, voice and language
 
@@ -28,7 +28,7 @@ A tool is something she can *do*, like a weather lookup, a Notion page or smart 
 3. **Mention it** in the prompt in `persona.ts` if it needs special rules (for example *"always confirm before…"*).
 4. **Telegram too?** Put the definition and code in `supabase/functions/_shared/` so both sides share them, as `smart.ts` and `memory.ts` do.
 
-Ask Claude Code: *"Add a get_weather tool using the free Open-Meteo API, available in voice and Telegram."*
+Ask your AI tool: *"Add a get_weather tool using the free Open-Meteo API, available in voice and Telegram."*
 
 ## Timezone and daily messages
 

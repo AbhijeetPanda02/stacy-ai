@@ -51,4 +51,4 @@ npm run doctor
 
 ### Still stuck?
 
-Open the project in [Claude Code](https://claude.com/claude-code), paste the exact error, and ask it to fix it. Or [open an issue](https://github.com/AbhijeetPanda02/stacy-ai/issues/new/choose) with the error message and the step you were on. **Remove any keys before posting.**
+Open the project in your AI coding tool (Claude Code, Codex, Cursor…), paste the exact error, and ask it to fix it. Or [open an issue](https://github.com/AbhijeetPanda02/stacy-ai/issues/new/choose) with the error message and the step you were on. **Remove any keys before posting.**

@@ -24,6 +24,20 @@ Stacy is a voice assistant you build and own. You talk, she talks back, and she 
 
 <img src="docs/images/steps.png" width="100%" alt="Four steps: get the code, give her a voice with a free Gemini key, give her memory with a free Supabase project, say hello" />
 
+### The easy way: let your AI build her
+
+Using Claude Code, Codex, Cursor or another AI coding tool? Paste this into it:
+
+```text
+Set up my own Stacy from https://github.com/AbhijeetPanda02/stacy-ai
+Read AGENTS.md in that repo and follow "Set her up for someone".
+Guide me one step at a time. I'm a beginner.
+```
+
+It downloads her, checks your computer and walks you through the rest. You type your keys into the setup window yourself, never into the chat.
+
+### Or do it yourself
+
 **You need** a computer with [Node.js](https://nodejs.org) (version 20.12 or newer), [Git](https://git-scm.com) and a Google account. No credit card.
 
 **1. Get the code**
@@ -100,11 +114,11 @@ You can download everything she knows at any time. The [memory guide](docs/memor
 
 ## Make her yours
 
-Change her name, voice, personality or look. The easiest way is to open the folder in [Claude Code](https://claude.com/claude-code) and ask:
+Change her name, voice, personality or look. The easiest way is to open the folder in Claude Code, Codex, Cursor or any AI coding tool and ask:
 
 > *"Rename her to Nova, give her a calmer voice, and add a tool that tells me the weather."*
 
-The repo includes a [map for AI coding tools](CLAUDE.md). Prefer doing it by hand? See [Customizing](docs/customizing.md).
+The repo includes a [guide for AI coding tools](AGENTS.md). Prefer doing it by hand? See [Customizing](docs/customizing.md).
 
 ## What it costs
 

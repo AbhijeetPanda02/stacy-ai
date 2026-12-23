@@ -44,4 +44,4 @@ Then [teach her about you](../memory.md).
 
 All keys live in one file, `.env.local`, in the project folder. It's git-ignored, so it never gets uploaded. When you deploy, the same values go into Vercel's and Supabase's settings. [`.env.example`](../../.env.example) lists every variable with a short note.
 
-> **Stuck?** See [Troubleshooting](../troubleshooting.md), or open the folder in [Claude Code](https://claude.com/claude-code) and paste the error. The repo's [`CLAUDE.md`](../../CLAUDE.md) already explains the project to it.
+> **Stuck?** See [Troubleshooting](../troubleshooting.md), or open the folder in your AI coding tool (Claude Code, Codex, Cursor…) and paste the error. The repo's [`AGENTS.md`](../../AGENTS.md) already explains the project to it.
