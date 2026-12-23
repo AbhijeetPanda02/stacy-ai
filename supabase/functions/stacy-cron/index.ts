@@ -1,8 +1,9 @@
-// Called every minute by pg_cron. Delivers reminders and sends the 7:00 AM / 10:30 PM briefings (India time).
+// Called every minute by pg_cron. Delivers reminders and sends the morning and night briefings (USER_TIMEZONE, MORNING_TIME, NIGHT_TIME).
 import { deliverDueReminders, env, getSetting, localDate, localHM, morningBrief, nightBrief, rollover } from "../_shared/stacy.ts";
+import { clock } from "../_shared/tz.ts";
 
-const MORNING = 7 * 60;        // 07:00
-const NIGHT = 22 * 60 + 30;    // 22:30
+const MORNING = clock(env("MORNING_TIME"), 7 * 60);
+const NIGHT = clock(env("NIGHT_TIME"), 22 * 60 + 30);
 
 Deno.serve(async (req) => {
   if (req.headers.get("x-cron-secret") !== env("CRON_SECRET")) return new Response("forbidden", { status: 403 });

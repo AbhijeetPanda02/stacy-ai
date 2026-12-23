@@ -1,6 +1,22 @@
 # Setup guide
 
-This guide takes you from an empty laptop to your own voice assistant running on your phone. Every step uses a free plan, and no credit card is needed.
+<img src="../images/steps.png" width="100%" alt="Get the code, give her a voice, give her memory, say hello" />
+
+From an empty laptop to your own voice assistant on your phone. Every step uses a free plan, and no credit card is needed.
+
+## The quick way
+
+```bash
+git clone https://github.com/AbhijeetPanda02/stacy-ai.git
+cd stacy-ai
+npm install
+npm run setup
+npm run dev
+```
+
+`npm run setup` does steps 2 to 4 below with you: it opens the right pages, tests each key and creates the tables. When she's talking, continue with step 5. `npm run doctor` tells you what's wrong if something fails.
+
+## Every step
 
 | Step | What you get | Time | Needed? |
 |---|---|---|---|
@@ -13,11 +29,13 @@ This guide takes you from an empty laptop to your own voice assistant running on
 | [7. Gmail & Calendar](07-google.md) | Read and reply to email, manage your calendar | 15 min | Optional |
 | [8. Web search](08-web-search.md) | Live news, scores and prices | 2 min | Optional |
 
-Do the steps in order. Each page ends with a quick check, so you know it worked before moving on.
+Prefer to do it by hand? Follow the pages in order. Each one ends with a quick check.
+
+Then [teach her about you](../memory.md).
 
 ## Before you start
 
-- A computer with **Node.js 20 or newer** ([nodejs.org](https://nodejs.org), the LTS version). Check with `node -v`.
+- A computer with **Node.js 20.12 or newer** ([nodejs.org](https://nodejs.org), the LTS version). Check with `node -v`.
 - **Git** ([git-scm.com](https://git-scm.com)).
 - A Google account (for Gemini, and for Gmail if you want it).
 - A browser with a microphone. Chrome or Edge work best.

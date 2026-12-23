@@ -1,6 +1,7 @@
 // Generates the app icons (PNG) from an SVG. Run: node scripts/make-icons.mjs
 import sharp from "sharp";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const svg = (pad) => `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -27,7 +28,7 @@ const svg = (pad) => `
 
 mkdirSync(new URL("../public/icons/", import.meta.url), { recursive: true });
 for (const [name, size, pad] of [["icon-192.png", 192, 0.12], ["icon-512.png", 512, 0.12], ["maskable-512.png", 512, 0.3], ["apple-touch-icon.png", 180, 0.12]]) {
-  await sharp(Buffer.from(svg(pad))).resize(size, size).png().toFile(new URL(`../public/icons/${name}`, import.meta.url).pathname.slice(1));
+  await sharp(Buffer.from(svg(pad))).resize(size, size).png().toFile(fileURLToPath(new URL(`../public/icons/${name}`, import.meta.url)));
   console.log("made", name);
 }
 writeFileSync(new URL("../src/app/icon.svg", import.meta.url), svg(0.12).trim());

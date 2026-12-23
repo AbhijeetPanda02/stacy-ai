@@ -68,11 +68,15 @@ New facts are saved immediately. The next time she searches, any facts without a
 
 At the start of each session, recent facts about you and the people in your life are added to her prompt, so everyday things don't need a search.
 
+**Importing** ([`src/lib/memoryImport.ts`](../src/lib/memoryImport.ts)) sends text to Gemini in pieces, compares each new fact with what's stored (exact match, then embedding similarity) and shows a review screen. Only ticked items are saved.
+
+**The live link** (`/api/mcp`) is a small MCP server with four tools: `get_profile`, `search_memory`, `save_memories` and `save_person`. It's off unless `MEMORY_LINK_TOKEN` is set.
+
 Main file: [`supabase/functions/_shared/memory.ts`](../supabase/functions/_shared/memory.ts).
 
 ## Telegram and the scheduler
 
-- `pg_cron` calls the `stacy-cron` Edge Function **every minute**, using a shared `CRON_SECRET`. It delivers due reminders, rolls unfinished tasks to the next day, and sends the morning plan (7:00) and night check-in (22:30).
+- `pg_cron` calls the `stacy-cron` Edge Function **every minute**, using a shared `CRON_SECRET`. It delivers due reminders, rolls unfinished tasks to the next day, and sends the morning plan and night check-in (7:00 and 22:30 in your timezone, unless you change them).
 - `stacy-telegram` receives your messages through a webhook (checked with `TELEGRAM_WEBHOOK_SECRET`) and answers with a Gemini text model and the same shared tools. Only the chat paired with `PAIR_CODE` gets replies.
 - Reminders are claimed once in the database. The app and Telegram never announce the same one twice, and if the cloud misses one, the open app delivers it.
 
@@ -83,6 +87,7 @@ Main file: [`supabase/functions/_shared/memory.ts`](../supabase/functions/_share
 | App access | `APP_PASSWORD` → HMAC-signed session cookie (`SESSION_SECRET`). The middleware blocks every page and API route without it. |
 | Gemini key | Server-only. The browser receives single-use tokens. |
 | Database | Row Level Security on all tables with no public policies. Only the server's `service_role` key can read or write. |
+| Live link | Off by default. Needs a 32+ character token, compared in constant time. Can't delete, send or read email. |
 | Google | OAuth refresh tokens stored in your database. Sending anything needs a spoken confirmation. |
 | Telegram | Webhook secret plus a single paired chat. |
 | Scheduler | `x-cron-secret` header. |

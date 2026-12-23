@@ -49,3 +49,6 @@ supabase/.temp
 # generated setup SQL (contains secrets)
 *.local.sql
 *.local.md
+
+# the settings template is safe to share (no real keys)
+!.env.example

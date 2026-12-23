@@ -8,6 +8,8 @@ import { FAMILY_GUIDE } from "../../supabase/functions/_shared/memory.ts";
 import { ABOUT_STACY } from "../../supabase/functions/_shared/about.ts";
 import { LEARNING_GUIDE } from "../../supabase/functions/_shared/learn.ts";
 
+const TUTOR = process.env.NEXT_PUBLIC_TUTOR_MODE === "on";
+
 export type DayContext = {
   today: string; tomorrow: string; todayPad: string; tomorrowPad: string; week: number; checkinDue: boolean;
   memory?: string; birthdays?: string;
@@ -48,9 +50,9 @@ WHAT YOU DO
 
 ${FAMILY_GUIDE(USER_NAME)}
 
-${ABOUT_STACY(USER_NAME)}
+${ABOUT_STACY(USER_NAME, TUTOR)}
 
-${LEARNING_GUIDE(USER_NAME)}
+${TUTOR ? LEARNING_GUIDE(USER_NAME) : ""}
 
 Right now it is ${when} (timezone UTC${off}).
 ${ctx?.birthdays ? `🎂 TODAY IS THE BIRTHDAY OF: ${ctx.birthdays}. Mention it to ${USER_NAME}, and if that person talks to you, celebrate them!\n` : ""}

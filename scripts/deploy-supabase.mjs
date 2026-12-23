@@ -14,20 +14,27 @@ for (const k of need) if (!E[k]) { console.error(`Missing ${k} in .env.local`); 
 
 const SKIP_DB = process.argv.includes("--functions-only");
 // 1) database
-step("Database: task pads, settings, telegram log, scheduler");
+if (!SKIP_DB) step("Database: task pads, settings, telegram log, scheduler");
 const sql = readFileSync(new URL("../supabase/migrations/02_task_pads_and_scheduler.template.sql", import.meta.url), "utf8")
   .replaceAll("__PROJECT_URL__", E.NEXT_PUBLIC_SUPABASE_URL).replaceAll("__CRON_SECRET__", E.CRON_SECRET)
   + "\n" + readFileSync(new URL("../supabase/migrations/03_google_accounts.sql", import.meta.url), "utf8")
   + "\n" + readFileSync(new URL("../supabase/migrations/04_people_and_memories.sql", import.meta.url), "utf8")
   + "\n" + readFileSync(new URL("../supabase/migrations/05_memory_search.sql", import.meta.url), "utf8");
-let r = await api("/database/query", { method: "POST", body: JSON.stringify({ query: sql }) });
-console.log(r.ok ? "  ok" : `  FAILED ${r.status}: ${(await r.text()).slice(0, 300)}`);
-if (!r.ok) process.exit(1);
+let r;
+if (!SKIP_DB) {
+  r = await api("/database/query", { method: "POST", body: JSON.stringify({ query: sql }) });
+  console.log(r.ok ? "  ok" : `  FAILED ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  if (!r.ok) process.exit(1);
+}
 
 // 2) secrets for the edge functions
 step("Cloud secrets");
-const secrets = ["GEMINI_API_KEY", "TELEGRAM_BOT_TOKEN", "CRON_SECRET", "TELEGRAM_WEBHOOK_SECRET", "PAIR_CODE", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "TAVILY_API_KEY"]
-  .filter((name) => E[name]).map((name) => ({ name, value: E[name] })).concat([{ name: "USER_NAME", value: E.USER_NAME || E.NEXT_PUBLIC_USER_NAME || "friend" }]);
+const secrets = ["GEMINI_API_KEY", "TELEGRAM_BOT_TOKEN", "CRON_SECRET", "TELEGRAM_WEBHOOK_SECRET", "PAIR_CODE", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "TAVILY_API_KEY", "USER_TIMEZONE", "MORNING_TIME", "NIGHT_TIME"]
+  .filter((name) => E[name]).map((name) => ({ name, value: E[name] })).concat([
+    { name: "USER_NAME", value: E.USER_NAME || E.NEXT_PUBLIC_USER_NAME || "friend" },
+    { name: "ASSISTANT_NAME", value: E.NEXT_PUBLIC_ASSISTANT_NAME || "Stacy" },
+    { name: "TUTOR_MODE", value: E.NEXT_PUBLIC_TUTOR_MODE === "on" ? "on" : "off" },
+  ]);
 r = await api("/secrets", { method: "POST", body: JSON.stringify(secrets) });
 console.log(r.ok ? `  ok (${secrets.length} secrets)` : `  FAILED ${r.status}: ${(await r.text()).slice(0, 300)}`);
 if (!r.ok) process.exit(1);

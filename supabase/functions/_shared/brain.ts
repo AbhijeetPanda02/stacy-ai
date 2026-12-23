@@ -1,10 +1,11 @@
 // Stacy's Telegram brain: free Gemini text model + tools that edit task pads, notes and reminders.
 import {
-  addDays, db, env, findTask, fmtDay, fmtTime, googleReady, googleToken, localDate, localHM, nextOccurrence, pad, parseUserTime, setSetting, type Task,
+  addDays, db, env, findTask, fmtDay, fmtTime, googleReady, googleToken, localDate, localHM, nextOccurrence, pad, parseUserTime, setSetting, tzMin, ZONE, type Task,
 } from "./stacy.ts";
 import { GOOGLE_TOOL_DEFS, GOOGLE_TOOL_NAMES, runGoogleTool } from "./googleTools.ts";
 import { ABOUT_STACY } from "./about.ts";
 import { LEARNING_GUIDE } from "./learn.ts";
+import { offsetText } from "./tz.ts";
 import { DELETE_NOTE_DEF, deleteNote } from "./remove.ts";
 import { runSmartTool, SMART_TOOL_DEFS, SMART_TOOL_NAMES } from "./smart.ts";
 import { MEMORY_TOOL_DEFS, MEMORY_TOOL_NAMES, memoryContext, runMemoryTool } from "./memory.ts";
@@ -17,14 +18,14 @@ const DATE = S("YYYY-MM-DD; use today's / tomorrow's date from the context when 
 
 const TOOLS = [
   { name: "complete_task", description: "Mark a task done. 'which' = words from the title, or its number on TODAY's pad (e.g. '2').", parameters: obj({ which: S("title words or pad number") }, ["which"]) },
-  { name: "add_task", description: "Add a task to a day's pad (default tomorrow if it's evening, otherwise today).", parameters: obj({ title: S("short task title"), pad_date: DATE, due_at: S("optional exact time, ISO 8601 with +05:30") }, ["title"]) },
+  { name: "add_task", description: "Add a task to a day's pad (default tomorrow if it's evening, otherwise today).", parameters: obj({ title: S("short task title"), pad_date: DATE, due_at: S("optional exact time, ISO 8601 with the timezone offset from the context") }, ["title"]) },
   { name: "move_task", description: "Move an unfinished task to another day's pad.", parameters: obj({ which: S("title words or today's pad number"), pad_date: DATE }, ["which", "pad_date"]) },
   { name: "remove_task", description: "Delete a task the user no longer needs.", parameters: obj({ which: S("title words or today's pad number") }, ["which"]) },
   { name: "add_task_update", description: "Log a progress update on a task.", parameters: obj({ which: S("title words"), update: S("the update") }, ["which", "update"]) },
   { name: "show_pad", description: "Get the task pad for a day.", parameters: obj({ pad_date: DATE }, ["pad_date"]) },
   { name: "add_note", description: "Save a note / idea.", parameters: obj({ content: S("note text") }, ["content"]) },
   { name: "search_notes", description: "Find notes by words (empty = latest).", parameters: obj({ query: S("words") }) },
-  { name: "set_reminder", description: "Set a reminder at an exact time.", parameters: obj({ message: S("reminder text"), remind_at: S("ISO 8601 with +05:30"), repeat: { type: "STRING", enum: ["none", "daily", "weekdays", "weekly", "monthly"] } }, ["message", "remind_at"]) },
+  { name: "set_reminder", description: "Set a reminder at an exact time.", parameters: obj({ message: S("reminder text"), remind_at: S("ISO 8601 with the timezone offset from the context"), repeat: { type: "STRING", enum: ["none", "daily", "weekdays", "weekly", "monthly"] } }, ["message", "remind_at"]) },
   { name: "list_reminders", description: "List upcoming reminders.", parameters: obj({}) },
   { name: "cancel_reminder", description: "Cancel a reminder by words from its text.", parameters: obj({ which: S("words") }, ["which"]) },
   { name: "finish_checkin", description: "Call once the night check-in is complete (open tasks resolved and tomorrow planned).", parameters: obj({}) },
@@ -109,7 +110,7 @@ async function runTool(name: string, a: Record<string, string>): Promise<unknown
     about: name === "think_harder" ? await memoryContext(db, env("USER_NAME") || "the owner") : undefined });
   if (GOOGLE_TOOL_NAMES.has(name)) {
     if (!googleReady()) return { ok: false, error: "Gmail/Calendar isn't set up yet." };
-    return runGoogleTool(name, a, { db, getToken: googleToken(), tz: 330 });
+    return runGoogleTool(name, a, { db, getToken: googleToken(), tz: tzMin() });
   }
   return { ok: false, error: "unknown tool" };
 }
@@ -136,15 +137,15 @@ export async function think(userText: string): Promise<string> {
   const checkinOpen = nightDate === (hm < 5 * 60 ? addDays(today, -1) : today) && replyDate !== nightDate;
   const { data: hist } = await db.from("telegram_messages").select("role,text").order("created_at", { ascending: false }).limit(10);
 
-  const now = new Date(Date.now() + 330 * 60_000);
-  const system = `You are Stacy, ${env("USER_NAME") || "the user"}'s warm, witty personal assistant, chatting on Telegram.
+  const now = new Date(Date.now() + tzMin() * 60_000);
+  const system = `You are ${env("ASSISTANT_NAME") || "Stacy"}, ${env("USER_NAME") || "the user"}'s warm, witty personal assistant, chatting on Telegram.
 Keep replies short (1-4 lines), friendly, natural, with an emoji now and then. Plain text only (no markdown).
-Current time: ${now.toISOString().slice(0, 16).replace("T", " ")} India time (UTC+05:30). Today = ${today} (${fmtDay(today)}), tomorrow = ${tomorrow}.
+Current time: ${now.toISOString().slice(0, 16).replace("T", " ")} (${ZONE}, UTC${offsetText(tzMin())}). Today = ${today} (${fmtDay(today)}), tomorrow = ${tomorrow}.
 Use tools for every change; never claim you did something without calling a tool. Numbers like "2 done" refer to TODAY's pad below.
 Memory: when they share something lasting about themselves or their family, call remember_fact / save_person. Use what you know naturally.
 ${await memoryContext(db, env("USER_NAME") || "the owner")}
-${ABOUT_STACY(env("USER_NAME") || "the owner")}
-${LEARNING_GUIDE(env("USER_NAME") || "the owner")}
+${ABOUT_STACY(env("USER_NAME") || "the owner", env("TUTOR_MODE") === "on")}
+${env("TUTOR_MODE") === "on" ? LEARNING_GUIDE(env("USER_NAME") || "the owner") : ""}
 Use web_search for anything recent or changing, and think_harder for hard questions (planning, decisions, maths, code). Don't guess current facts.
 Gmail/Calendar: summarise mail by sender + topic. NEVER send/reply/invite/delete without first showing the preview the tool returns and getting a clear "yes"; then call again with confirmed=true.
 ${checkinOpen ? `A NIGHT CHECK-IN IS IN PROGRESS: help the user mark finished tasks done, move or drop open ones, and plan tomorrow's pad. Any open task the user doesn't mention stays open (it will auto-carry to tomorrow). When it's settled, call finish_checkin and reply with tomorrow's pad.` : ""}

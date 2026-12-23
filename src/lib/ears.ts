@@ -6,9 +6,12 @@
  * "wait", "Stacy wait", "but", "stop", "hold on", "hang on", "one second", "hey Stacy".
  * The model (/vosk/model.tar.gz, ~40 MB) downloads once and is then cached by the browser.
  */
+import { ASSISTANT_NAME } from "./persona";
 import type { KaldiRecognizer, Model } from "vosk-browser";
 
-const STOP_WORDS = ["wait", "stop", "but", "hold on", "hang on", "one second", "stacy", "stacey"];
+const NAME = ASSISTANT_NAME.toLowerCase().trim();
+const NAMES = NAME === "stacy" ? ["stacy", "stacey"] : [NAME]; // renamed her? the new name works as a stop word too
+const STOP_WORDS = ["wait", "stop", "but", "hold on", "hang on", "one second", ...NAMES];
 // Common words give the recognizer something else to choose, so "bro" isn't forced into "but".
 const COMMON = `a about actually after again all also am an and any are as ask at back bad be because been before being best better big bit
 both bro brother bus by call came can come could cricket crazy day dear did do does done dont down dude each even ever every first for from
@@ -31,7 +34,7 @@ export function judge(partial: string, stacyRecent: string): EarsVerdict | null 
   const w = partial.toLowerCase().split(/\s+/).filter(Boolean);
   if (!w.length) return null;
   const [a, b] = w;
-  const isName = (x?: string) => x === "stacy" || x === "stacey";
+  const isName = (x?: string) => !!x && NAMES.includes(x);
   if (a === "[unk]") return { stop: false };
   if (a === "wait" || a === "stop" || isName(a)) return { stop: true, words: partial };
   if (a === "but") {

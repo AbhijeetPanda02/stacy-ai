@@ -10,6 +10,7 @@ body:
     attributes:
       label: Which step?
       options:
+        - npm run setup
         - 1. Get the code
         - 2. Gemini API key
         - 3. Supabase
@@ -18,11 +19,12 @@ body:
         - 6. Telegram bot
         - 7. Gmail & Calendar
         - 8. Web search
+        - Memory import or live link
     validations: { required: true }
   - type: textarea
     id: what
     attributes:
-      label: What happened?
+      label: What happened? (paste what "npm run doctor" says)
       description: The exact error message, and what you expected instead.
     validations: { required: true }
   - type: input

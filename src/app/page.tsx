@@ -304,6 +304,9 @@ export default function Home() {
                   <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
                 </button>
               )}
+              <a className="icon-btn" href="/memory" title={`What ${ASSISTANT_NAME} knows about you`} aria-label="Memory">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10z" /></svg>
+              </a>
               <button className="icon-btn" title="Say hi" aria-label="Wave" onClick={() => window.dispatchEvent(new CustomEvent("stacy:react", { detail: "wave" }))}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11m0-1V5a1.5 1.5 0 0 1 3 0v5m0-.5V6.5a1.5 1.5 0 0 1 3 0V13m0-3.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.7-3L4 14.5a1.6 1.6 0 0 1 2.6-1.8L7 13" /></svg>
               </button>

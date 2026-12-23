@@ -8,7 +8,7 @@ Stacy is meant to be changed. The fastest way is to open the folder in [Claude C
 |---|---|
 | Your name, her name | `NEXT_PUBLIC_USER_NAME`, `NEXT_PUBLIC_ASSISTANT_NAME`, `USER_NAME` in `.env.local` |
 | Voice | `NEXT_PUBLIC_DEFAULT_VOICE`: one of Gemini Live's prebuilt voices, e.g. `Aoede`, `Kore`, `Leda`, `Puck`, `Charon`, `Fenrir` |
-| Stop words | `STOP_WORDS` in `src/lib/ears.ts`. If you rename her, add the new name here so it interrupts her. |
+| Stop words | `STOP_WORDS` in `src/lib/ears.ts`. Her name is added automatically. |
 | Hindi / Hinglish replies | The *"If {name} speaks Hindi or Hinglish…"* line in `src/lib/persona.ts` |
 
 `NEXT_PUBLIC_` values are baked in at build time: restart `npm run dev` or redeploy after changing them.
@@ -30,16 +30,21 @@ A tool is something she can *do*, like a weather lookup, a Notion page or smart 
 
 Ask Claude Code: *"Add a get_weather tool using the free Open-Meteo API, available in voice and Telegram."*
 
-## Timezone
+## Timezone and daily messages
 
-The web app uses your browser's timezone automatically. The cloud side (Telegram, scheduler) is set to India time (UTC+5:30, `330` minutes). To change it, update these together:
+The web app uses your browser's timezone. Telegram and the daily messages use these values from `.env.local`:
 
-- `TZ_MIN` in `supabase/functions/_shared/stacy.ts`
-- the two `330` values and the "India time" wording in `supabase/functions/_shared/brain.ts`
-- `Asia/Kolkata` in `supabase/migrations/02_task_pads_and_scheduler.template.sql` (which day a task belongs to)
-- `MORNING` and `NIGHT` in `supabase/functions/stacy-cron/index.ts`: brief times in minutes after local midnight
+```env
+USER_TIMEZONE=Europe/London   # any name from the IANA list; daylight saving is handled
+MORNING_TIME=06:30            # default 07:00
+NIGHT_TIME=21:45              # default 22:30
+```
 
-Then redeploy with `node --env-file=.env.local scripts/deploy-supabase.mjs`. Asking Claude Code *"switch the cloud timezone to Europe/London"* covers all of these.
+After changing them, run `node --env-file=.env.local scripts/deploy-supabase.mjs --functions-only`.
+
+## Tutor mode
+
+Set `NEXT_PUBLIC_TUTOR_MODE=on` and she also teaches geopolitics and finance, with quizzes and debates. The lesson style is plain text in `supabase/functions/_shared/learn.ts`, so you can rewrite it for any subject.
 
 ## Look
 

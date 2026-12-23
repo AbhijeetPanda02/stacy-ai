@@ -11,7 +11,7 @@ console.log(`▶ Link project ${PROJECT}`);
 run(`link --yes --project ${PROJECT}`);
 
 if (process.argv.includes("--env")) {
-  const NAMES = ["GEMINI_API_KEY", "NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "APP_PASSWORD", "SESSION_SECRET", "TELEGRAM_BOT_TOKEN", "TAVILY_API_KEY", "NEXT_PUBLIC_USER_NAME", "NEXT_PUBLIC_ASSISTANT_NAME", "NEXT_PUBLIC_DEFAULT_VOICE"];
+  const NAMES = ["GEMINI_API_KEY", "NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "APP_PASSWORD", "SESSION_SECRET", "TELEGRAM_BOT_TOKEN", "TAVILY_API_KEY", "MEMORY_LINK_TOKEN", "NEXT_PUBLIC_USER_NAME", "NEXT_PUBLIC_ASSISTANT_NAME", "NEXT_PUBLIC_DEFAULT_VOICE", "NEXT_PUBLIC_TUTOR_MODE"];
   for (const n of NAMES) {
     if (!E[n]) { console.log(`  skip ${n} (empty)`); continue; }
     try { execSync(`npx --yes vercel@latest env rm ${n} production --yes`, { cwd, stdio: "ignore" }); } catch {}

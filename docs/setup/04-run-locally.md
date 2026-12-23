@@ -32,7 +32,7 @@ The first time, the browser downloads a ~40 MB offline speech model. Stacy uses 
 - *"Remind me in 2 minutes to stretch."*
 - *"Note: the wifi password for the office is on the fridge."* Then: *"Find my note about wifi."*
 
-Tasks and notes appear on the panels as she saves them.
+Tasks and notes appear on the panels as she saves them. Press the **heart** button to [teach her about you and your people](../memory.md).
 
 **Check:** she answers by voice, and a saved note shows up in the **Notes** panel. If something fails, see [Troubleshooting](../troubleshooting.md).
 

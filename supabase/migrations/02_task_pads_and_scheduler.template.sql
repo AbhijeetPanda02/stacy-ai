@@ -1,12 +1,12 @@
 -- Task pads, settings, Telegram chat log, and the every-minute scheduler.
 -- (scripts/deploy-supabase.mjs fills in __PROJECT_URL__ and __CRON_SECRET__ before running it)
 
--- 1) task pads: every task belongs to a day (India time). Unfinished tasks roll forward.
+-- 1) task pads: every task belongs to a day. The app always sends the day in your own timezone. Unfinished tasks roll forward.
 alter table tasks add column if not exists pad_date date;
 alter table tasks add column if not exists carried int not null default 0;
-update tasks set pad_date = coalesce((due_at at time zone 'Asia/Kolkata')::date, (created_at at time zone 'Asia/Kolkata')::date)
+update tasks set pad_date = coalesce(due_at, created_at)::date
   where pad_date is null;
-alter table tasks alter column pad_date set default ((now() at time zone 'Asia/Kolkata')::date);
+alter table tasks alter column pad_date set default current_date;
 alter table tasks alter column pad_date set not null;
 create index if not exists tasks_pad_idx on tasks (pad_date, status);
 

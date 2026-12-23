@@ -3,6 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { tokenProvider, listAccounts } from "./googleAccounts.ts";
 import { listEvents, listMail, unreadCount } from "./googleCore.ts";
 import { birthdaysOn } from "./memory.ts";
+import { fromLocal, isZone, offsetMin } from "./tz.ts";
 
 export const env = (k: string) => Deno.env.get(k) ?? "";
 export const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
@@ -16,7 +17,7 @@ async function meetingLines(ymd: string): Promise<string> {
   if (!googleReady() || !(await listAccounts(db)).length) return "";
   try {
     const from = startOfLocalDay(ymd);
-    const evs = await listEvents(googleToken(), from, new Date(from.getTime() + 864e5));
+    const evs = await listEvents(googleToken(), from, startOfLocalDay(addDays(ymd, 1)));
     return evs.map((e) => `• ${e.allDay ? "All day" : fmtTime(e.start)} — ${e.title}`).join("\n") || "(none)";
   } catch (e) { return `(couldn't read calendar: ${String(e).slice(0, 80)})`; }
 }
@@ -31,9 +32,10 @@ async function mailLines(): Promise<string> {
   } catch (e) { return `(couldn't read mail: ${String(e).slice(0, 80)})`; }
 }
 
-// ------------------------------------------------------------------ time (India)
-export const TZ_MIN = 330;
-const shift = (d: Date) => new Date(d.getTime() + TZ_MIN * 60_000); // UTC getters now read local time
+// ------------------------------------------------------------------ time (USER_TIMEZONE, e.g. "Asia/Kolkata" or "Europe/London")
+export const ZONE = isZone(env("USER_TIMEZONE")) ? env("USER_TIMEZONE") : "Asia/Kolkata";
+export const tzMin = (d = new Date()) => offsetMin(ZONE, d);
+const shift = (d: Date) => new Date(d.getTime() + tzMin(d) * 60_000); // UTC getters now read local time
 export const localDate = (d = new Date()) => shift(d).toISOString().slice(0, 10);
 export const addDays = (ymd: string, n: number) => {
   const d = new Date(ymd + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10);
@@ -43,12 +45,12 @@ export const fmtTime = (iso: string) =>
   shift(new Date(iso)).toLocaleTimeString("en-IN", { timeZone: "UTC", hour: "numeric", minute: "2-digit" });
 export const fmtDay = (ymd: string) =>
   new Date(ymd + "T00:00:00Z").toLocaleDateString("en-IN", { timeZone: "UTC", weekday: "long", day: "numeric", month: "short" });
-export const startOfLocalDay = (ymd: string) => new Date(new Date(ymd + "T00:00:00Z").getTime() - TZ_MIN * 60_000);
+export const startOfLocalDay = (ymd: string) => fromLocal(ZONE, new Date(ymd + "T00:00:00Z"));
 
 export function parseUserTime(s: string): Date {
   const t = s.trim();
   if (/([+-]\d{2}:?\d{2}|Z)$/i.test(t)) return new Date(t);
-  return new Date(new Date(t + (t.length <= 10 ? "T09:00:00Z" : "Z")).getTime() - TZ_MIN * 60_000);
+  return fromLocal(ZONE, new Date(t + (t.length <= 10 ? "T09:00:00Z" : "Z")));
 }
 
 export function nextOccurrence(from: Date, repeat: string): Date {
@@ -57,7 +59,7 @@ export function nextOccurrence(from: Date, repeat: string): Date {
   else if (repeat === "weekdays") { do l.setUTCDate(l.getUTCDate() + 1); while (l.getUTCDay() === 0 || l.getUTCDay() === 6); }
   else if (repeat === "weekly") l.setUTCDate(l.getUTCDate() + 7);
   else if (repeat === "monthly") l.setUTCMonth(l.getUTCMonth() + 1);
-  return new Date(l.getTime() - TZ_MIN * 60_000);
+  return fromLocal(ZONE, l);
 }
 
 // ------------------------------------------------------------------ settings

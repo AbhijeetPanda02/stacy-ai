@@ -1,5 +1,11 @@
 # Troubleshooting
 
+Start with this. It checks every key and tells you what to fix:
+
+```bash
+npm run doctor
+```
+
 ### Setup
 
 | Symptom | Cause and fix |
@@ -18,6 +24,14 @@
 | She answers, then stops mid-sentence | Background sound triggered a stop word. Try headphones, or remove `"but"` from `STOP_WORDS` in `src/lib/ears.ts`. |
 | *"Quota exceeded"* / 429 errors | Free Gemini limits are per minute and per day. Wait a minute. If it happens daily, turn on billing for the key. |
 | Long pause before the first reply | The first visit downloads the ~40 MB stop-word model. After that it's cached. |
+
+### Memory
+
+| Symptom | Cause and fix |
+|---|---|
+| *"Google's free AI is busy"* during an import | Nothing was saved. Wait a minute and press **Read it** again. |
+| Only part of a big export was read | Imports stop at about 100,000 characters. Paste a summary from the assistant instead. |
+| Claude or ChatGPT can't connect to the live link | `404` means `MEMORY_LINK_TOKEN` is missing or shorter than 32 characters; redeploy after adding it. `401` means the token doesn't match. |
 
 ### Telegram
 

@@ -8,7 +8,17 @@ cd stacy-ai
 npm install
 ```
 
-Then create your settings file from the template:
+Now run the guided setup, which covers steps 2 to 4 for you:
+
+```bash
+npm run setup
+```
+
+When it finishes, go to [4. Run it locally](04-run-locally.md#start-it).
+
+## By hand instead
+
+Create your settings file from the template:
 
 ```bash
 # macOS / Linux
@@ -24,6 +34,7 @@ Open `.env.local` in any editor and set the names first:
 NEXT_PUBLIC_USER_NAME=Alex          # what she calls you
 NEXT_PUBLIC_ASSISTANT_NAME=Stacy    # what you call her
 USER_NAME=Alex                      # same as above, used by the Telegram bot
+USER_TIMEZONE=Europe/London         # your timezone, used by the Telegram bot
 ```
 
 Leave the other values empty for now. The next steps fill them in.

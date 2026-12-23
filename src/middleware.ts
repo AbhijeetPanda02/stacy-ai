@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { COOKIE, validSession } from "@/lib/session";
 
 // Everything is private except the login page, the privacy page and the files a browser needs to install the app.
-const PUBLIC = [/^\/login$/, /^\/api\/login$/, /^\/privacy$/, /^\/manifest\.webmanifest$/, /^\/sw\.js$/, /^\/icons\//, /^\/favicon\.ico$/, /^\/icon/, /^\/apple-icon/];
+// /api/mcp has its own secret token (and is switched off unless MEMORY_LINK_TOKEN is set).
+const PUBLIC = [/^\/login$/, /^\/api\/login$/, /^\/privacy$/, /^\/api\/mcp(\/[^/]+)?$/, /^\/manifest\.webmanifest$/, /^\/sw\.js$/, /^\/icons\//, /^\/favicon\.ico$/, /^\/icon/, /^\/apple-icon/];
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;

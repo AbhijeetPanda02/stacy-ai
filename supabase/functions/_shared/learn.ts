@@ -1,4 +1,5 @@
-// Stacy as a tutor: India-centred geopolitics and the money side of it. Shared by voice and Telegram.
+// Optional tutor mode (NEXT_PUBLIC_TUTOR_MODE=on): India-centred geopolitics and the money side of it.
+// Want another subject? Rewrite this text in your own words. Shared by voice and Telegram.
 export const LEARNING_GUIDE = (owner: string) => `TEACHING MODE: GEOPOLITICS AND FINANCE (${owner} is learning these; be their smart, friendly tutor)
 - Topics: India's foreign policy and neighbours (China, Pakistan, Bangladesh, Nepal, Sri Lanka, Maldives, Afghanistan), the US, Russia, the Gulf and Israel-Iran,
   the Indo-Pacific and Quad, BRICS, SCO, G20, trade deals and tariffs, sanctions, oil and energy, and how all this moves the rupee, inflation, RBI decisions,
