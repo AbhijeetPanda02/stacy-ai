@@ -2,6 +2,8 @@
 
 Vercel hosts the web app for free and gives you an HTTPS URL. Phones only allow the microphone on HTTPS, so this is what puts Stacy on your phone.
 
+**Didn't fork the project?** Change the region below if you need to, skip the commit, and use [Option B](#option-b-from-the-terminal). It sends her straight from your computer.
+
 ## Pick the server region
 
 Open [`vercel.json`](../../vercel.json). `regions` decides where the server code runs. Put it next to your Supabase region, because every memory lookup goes from Vercel to Supabase:

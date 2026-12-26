@@ -32,7 +32,7 @@ export async function checkGemini(key) {
   try {
     const r = await get("https://generativelanguage.googleapis.com/v1beta/models", { "x-goog-api-key": key });
     if (r.ok) return { ok: true };
-    return { ok: false, why: r.status === 429 ? "Google says too many requests. Wait a minute." : "Google doesn't accept this key. Copy it again from AI Studio." };
+    return { ok: false, why: r.status === 429 ? "Google says too many requests. Wait a minute." : "Google doesn't accept this key. Copy it again from AI Studio. If you just made it, wait a minute first." };
   } catch (e) { return offline(e); }
 }
 

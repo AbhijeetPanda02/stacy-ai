@@ -10,6 +10,10 @@ npm run doctor
 
 | Symptom | Cause and fix |
 |---|---|
+| `npm` *"cannot be loaded because running scripts is disabled"* (Windows) | PowerShell is blocking it. Use **Command Prompt** instead: press Start, type `cmd`, press Enter. |
+| `npm` or `git` *"is not recognized"* / *"command not found"* | Install [Node.js](https://nodejs.org) or [Git](https://git-scm.com), then open a new terminal. |
+| `localhost:3000` doesn't open | She isn't running. Open a terminal in the `stacy-ai` folder, run `npm run dev`, and keep that window open. |
+| Google rejects a brand-new Gemini key | New keys can take a minute to start working. Wait, then paste it again. |
 | `APP_PASSWORD isn't set on the server` | It must be at least 8 characters. Restart `npm run dev` after editing `.env.local`. On Vercel, add it to Environment Variables and redeploy. |
 | `SESSION_SECRET missing` | It must be at least 32 characters. Generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. |
 | `GEMINI_API_KEY is missing` | The key isn't in `.env.local` (locally) or in Vercel's env vars (deployed). |
@@ -29,6 +33,7 @@ npm run doctor
 
 | Symptom | Cause and fix |
 |---|---|
+| She worked before, but now her memory doesn't | Supabase pauses free projects after about a week without enough use. Open the [Supabase dashboard](https://supabase.com/dashboard), pick your project and click **Resume project**. Your memories are still there. You have up to a year. |
 | *"Google's free AI is busy"* during an import | Nothing was saved. Wait a minute and press **Read it** again. |
 | Only part of a big export was read | Imports stop at about 100,000 characters. Paste a summary from the assistant instead. |
 | Claude or ChatGPT can't connect to the live link | `404` means `MEMORY_LINK_TOKEN` is missing or shorter than 32 characters; redeploy after adding it. `401` means the token doesn't match. |

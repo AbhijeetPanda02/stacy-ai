@@ -2,6 +2,10 @@
 
 **Fork first** if you plan to deploy: click **Fork** at the top of the GitHub page. Your copy is what Vercel deploys from, and you can change it freely.
 
+Not deploying, or don't have a GitHub account? Skip the fork and use `AbhijeetPanda02` as the username below.
+
+**On Windows,** use **Command Prompt** (press Start, type `cmd`, press Enter). PowerShell often blocks `npm`.
+
 ```bash
 git clone https://github.com/<your-username>/stacy-ai.git
 cd stacy-ai

@@ -38,4 +38,6 @@ Row Level Security is on for every table, with no public policies. Only the serv
 It combines the files in [`supabase/migrations/`](../../supabase/migrations) in order, without the every-minute scheduler, which step 6 adds together with the cloud functions it calls. If you edit a migration, rebuild it with `node scripts/make-setup-sql.mjs`.
 </details>
 
+**Good to know:** Supabase pauses free projects after about a week without enough use, and emails you first. Nothing is lost. Open the project in the dashboard and click **Resume project**.
+
 → Next: [4. Run it locally](04-run-locally.md)

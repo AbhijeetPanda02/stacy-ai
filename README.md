@@ -22,6 +22,8 @@ Stacy is a voice assistant you build and own. You talk, she talks back, and she 
 
 ## Build yours
 
+**Free to build, and no coding needed.** You mostly copy, paste and answer a few questions. Set aside about an hour, and you'll have an assistant of your own.
+
 <img src="docs/images/steps.png" width="100%" alt="Four steps: get the code, give her a voice with a free Gemini key, give her memory with a free Supabase project, say hello" />
 
 ### The easy way: let your AI build her
@@ -34,11 +36,15 @@ Read AGENTS.md in that repo and follow "Set her up for someone".
 Guide me one step at a time. I'm a beginner.
 ```
 
-It downloads her, checks your computer and walks you through the rest. You type your keys into the setup window yourself, never into the chat.
+No AI coding tool yet? Some, like [Codex](https://developers.openai.com/codex/pricing), have a free plan with limits. Others, like Claude Code, need a paid one. You can also build her without any AI tool, using the steps below.
+
+Your AI downloads her, checks your computer and walks you through the rest. You type your keys into the setup window yourself, never into the chat.
 
 ### Or do it yourself
 
 **You need** a computer with [Node.js](https://nodejs.org) (version 20.12 or newer), [Git](https://git-scm.com) and a Google account. No credit card.
+
+**On Windows,** type the commands in **Command Prompt** (press Start, type `cmd`, press Enter). PowerShell often blocks `npm`.
 
 **1. Get the code**
 
@@ -62,7 +68,9 @@ It asks your name, helps you get the two free keys, tests them, creates her memo
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000) and press **Talk to Stacy**.
+Open [localhost:3000](http://localhost:3000) and press **Talk to Stacy**. Keep that window open while you use her.
+
+**Next time,** open a terminal, go to the folder with `cd stacy-ai` and run `npm run dev` again. Or [put her online](docs/setup/05-deploy-vercel.md) once and open her any time, even from your phone.
 
 Something not working? `npm run doctor` checks everything and tells you what to fix.
 
@@ -122,6 +130,8 @@ The repo includes a [guide for AI coding tools](AGENTS.md). Prefer doing it by h
 
 ## What it costs
 
+Nothing, as long as you stay on the free plans. Stacy herself is free and open source, and these are the services she uses:
+
 | Service | What it does | Free plan |
 |---|---|---|
 | Google AI Studio | Her voice and thinking | Yes, with daily limits |
@@ -130,7 +140,9 @@ The repo includes a [guide for AI coding tools](AGENTS.md). Prefer doing it by h
 | Telegram | Messages (optional) | Yes |
 | Tavily | Web search (optional) | About 1,000 searches a month |
 
-Free plans can change, so check each provider's current limits.
+If you reach a daily limit on Google's free plan, she needs a break until it resets. You only pay if you choose to upgrade a service. Your AI coding tool is separate and may have its own price. Free plans can change, so check each provider's current limits.
+
+Supabase pauses free projects after about a week without enough use. Your memories are kept: [here's how to wake her up](docs/troubleshooting.md#memory).
 
 ## Your privacy
 

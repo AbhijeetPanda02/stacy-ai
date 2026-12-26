@@ -11,23 +11,24 @@ The person may never have coded before. Give them one step at a time in plain wo
 
 **Keep their keys out of the chat.** Never ask for a key, token or password, and don't open, print or edit `.env.local`. They type secrets only into the setup window. If they paste one in the chat anyway, tell them to replace it with a new one. `npm run doctor` is safe to run: it never shows keys.
 
-1. **Check the computer.** Run `node -v` (needs 20.12 or newer) and `git --version`. If one is missing, send them to [nodejs.org](https://nodejs.org) (the LTS version) or [git-scm.com](https://git-scm.com), then check again in a new terminal.
+1. **Check the computer.** Run `node -v` (needs 20.12 or newer) and `git --version`. If one is missing, send them to [nodejs.org](https://nodejs.org) (the LTS version) or [git-scm.com](https://git-scm.com), then check again in a new terminal. On Windows, if `npm` says "running scripts is disabled", use `npm.cmd` instead. Don't change their security settings.
 2. **Get the code.** Skip this if you're already in the project folder. Otherwise:
    ```bash
    git clone https://github.com/AbhijeetPanda02/stacy-ai.git
    cd stacy-ai
    ```
 3. **Install.** Run `npm install`. Warnings are fine, errors aren't.
-4. **Let them run the setup.** `npm run setup` asks questions, so it needs their own terminal. Don't run it yourself, and don't answer it for them. Tell them to open a new terminal window and give them both commands, with the real full path:
+4. **Let them run the setup.** `npm run setup` asks questions, so it needs their own terminal. Don't run it yourself, and don't answer it for them. Tell them to open a new terminal window (on Windows, **Command Prompt**: Start, type `cmd`, Enter; PowerShell often blocks `npm`) and give them both commands, with the real full path:
    ```bash
    cd "<full path to the stacy-ai folder>"
    npm run setup
    ```
+   On Windows, write `cd /d` instead of `cd`, so it also works on another drive.
    It takes about 10 minutes. Tell them what to expect: their name and timezone, a free Gemini key, a free Supabase project (option 1 is easiest) and a password. It opens the right web pages, and they can stop and run it again without losing anything. Ask them to say when it shows "is ready".
 5. **Check it.** Run `npm run doctor`. If it lists problems, explain each one simply. For a missing or wrong key, they run `npm run setup` again. More fixes are in `docs/troubleshooting.md`.
-6. **Start her.** Run `npm run dev` in the background and wait for the address, usually `http://localhost:3000`. They open it, enter their password, allow the microphone and press **Talk to Stacy**. If you can't keep a program running, have them run it in their terminal.
+6. **Start her.** Run `npm run dev` in the background and wait for the address, usually `http://localhost:3000`. They open it, enter their password, allow the microphone and press **Talk to Stacy**. If you can't keep a program running, have them run it in their terminal. Then show them how to open her next time: a terminal in this folder, `npm run dev`, and the same address.
 7. **Teach her about them.** Show them the heart button. It brings in memories from ChatGPT, Claude or Gemini, or they can type about themselves and their family. Details: `docs/memory.md`.
-8. **Offer the extras, one at a time.** Each has its own guide in `docs/setup/`: phone (`05`), Telegram (`06`), Gmail and Calendar (`07`), web search (`08`). Those guides ask for lines in `.env.local`: the person adds them in a text editor, not you. Ask before anything that puts something online.
+8. **Offer the extras, one at a time.** Each has its own guide in `docs/setup/`: phone (`05`), Telegram (`06`), Gmail and Calendar (`07`), web search (`08`). Those guides ask for lines in `.env.local`: the person adds them in a text editor, not you. For the phone, if they don't have a GitHub fork, use Option B in `05`. Ask before anything that puts something online. Everything here works on free plans: never have them add a card or upgrade.
 
 Setup is done when the doctor says "All good" and she has answered them out loud.
 
